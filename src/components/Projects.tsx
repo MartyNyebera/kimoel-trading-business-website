@@ -1,7 +1,13 @@
 import React from "react";
 import { MapPin, Award, Clock } from "lucide-react";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 
 const Projects = () => {
+  const { data: settings } = useSiteSettings();
+  const completedProjects = settings?.completed_projects ?? "500+";
+  const citiesServed = settings?.cities_served ?? "50+";
+  const yearsExperience = settings?.years_experience ?? "15+";
+
   return (
     <section id="projects" className="py-14 md:py-20 bg-muted/30 scroll-mt-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-12">
@@ -10,9 +16,10 @@ const Projects = () => {
             Our Projects
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed mb-6 md:mb-8">
-            FIRSTANK has successfully delivered water storage solutions across the Philippines,
-            serving industrial complexes, commercial establishments, and residential communities.
-            Our projects demonstrate our commitment to quality, reliability, and customer satisfaction.
+            KIMOEL Trading &amp; Construction has successfully delivered civil, mechanical, and
+            electrical solutions across the Philippines, serving industrial, commercial, and
+            residential projects. Our work reflects our commitment to quality, reliability, and
+            customer satisfaction.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mt-10 md:mt-12">
@@ -21,7 +28,7 @@ const Projects = () => {
               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-brand rounded-full flex items-center justify-center mx-auto mb-4 text-white">
                 <Award className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">500+</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">{completedProjects}</h3>
               <p className="text-sm sm:text-base text-muted-foreground">Completed Projects</p>
             </div>
 
@@ -30,7 +37,7 @@ const Projects = () => {
               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-brand rounded-full flex items-center justify-center mx-auto mb-4 text-white">
                 <MapPin className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">50+</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">{citiesServed}</h3>
               <p className="text-sm sm:text-base text-muted-foreground">Cities Served</p>
             </div>
 
@@ -39,7 +46,7 @@ const Projects = () => {
               <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-brand rounded-full flex items-center justify-center mx-auto mb-4 text-white">
                 <Clock className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">15+</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-brand-blue-dark mb-1 sm:mb-2">{yearsExperience}</h3>
               <p className="text-sm sm:text-base text-muted-foreground">Years Experience</p>
             </div>
           </div>

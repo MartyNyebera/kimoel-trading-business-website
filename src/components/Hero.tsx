@@ -151,7 +151,7 @@ const Hero = () => {
             <Button
               variant="hero"
               size="lg"
-              className="shadow-button w-full sm:w-auto"
+              className="w-full sm:w-auto"
               onClick={() => handleButtonClick(currentContent.buttonAction)}
               aria-label={`Go to ${currentContent.buttonAction}`}
             >

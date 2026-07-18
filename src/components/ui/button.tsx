@@ -19,8 +19,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
 
-        // ✅ Hero button (gold)
-        hero: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-button font-semibold",
+        // ✅ Hero button (flat gold with white text, no shadow)
+        hero: "bg-primary text-white hover:bg-primary/90 font-semibold",
       },
       size: {
         default: "h-10 px-4 py-2",

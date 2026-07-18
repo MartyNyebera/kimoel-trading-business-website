@@ -1,8 +1,16 @@
 import React from 'react';
-import { Target, Eye, Heart } from 'lucide-react';
+import { Target, Eye, Heart, Download } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 // Import your image (replace the file name with your actual image)
 import aboutImage from '@/assets/ABOUT US.png';
+
+// Company profile PDF, hosted on Supabase Storage (too large for the static
+// host's per-file limit). The `?download` param forces a file download rather
+// than opening the PDF in the browser (the `download` attribute is ignored
+// cross-origin).
+const COMPANY_PROFILE_PDF =
+  'https://kvbdiaxhzfoxkgqxxeae.supabase.co/storage/v1/object/public/documents/KIMOEL-Company-Profile.pdf?download';
 
 const About = () => {
   return (
@@ -33,6 +41,28 @@ const About = () => {
               alt="About Kimoel Trading & Construction"
               className="w-full h-auto max-h-[75vh] object-contain bg-gray-50 rounded-2xl md:h-[400px] md:object-cover"
             />
+          </div>
+        </div>
+
+        {/* Company Profile download */}
+        <div className="mb-20">
+          <div className="bg-white rounded-2xl shadow-md p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div>
+              <h3 className="text-2xl md:text-3xl font-bold text-brand-blue-dark mb-2">
+                Company Profile
+              </h3>
+              <p className="text-muted-foreground text-base md:text-lg max-w-xl">
+                Download our full company profile to learn more about KIMOEL
+                Trading &amp; Construction — our services, capabilities, and
+                accreditations.
+              </p>
+            </div>
+            <Button asChild variant="hero" size="lg" className="shrink-0">
+              <a href={COMPANY_PROFILE_PDF} download>
+                <Download className="w-5 h-5" />
+                Download Company Profile
+              </a>
+            </Button>
           </div>
         </div>
 

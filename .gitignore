@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Environment — contains secrets. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+
+# Company profile PDF is hosted on Supabase Storage, not in the repo
+# (it exceeds the static host's per-file size limit). Kept locally only.
+public/KIMOEL-Company-Profile.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -3,14 +3,14 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getProductById } from "@/data/products";
+import { useProduct } from "@/hooks/useProducts";
 import ProductHero from "@/components/ProductHero";
 import { ArrowLeft, Package, Award, Settings, Info } from "lucide-react";
 
 const ProductDetail = () => {
   const { productId } = useParams<{ productId: string }>();
   const navigate = useNavigate();
-  
+
   // Ensure scroll to top on component mount
   useEffect(() => {
     window.scrollTo({
@@ -19,8 +19,21 @@ const ProductDetail = () => {
       behavior: "instant"
     });
   }, []);
-  
-  const product = getProductById(productId || "");
+
+  const { data: product, isLoading } = useProduct(productId);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-muted/30">
+        <ProductHero category="Products" />
+        <div className="container mx-auto px-4 sm:px-6 lg:px-12 py-20">
+          <div className="flex justify-center">
+            <div className="w-10 h-10 border-2 border-brand-blue-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -82,7 +95,7 @@ const ProductDetail = () => {
               <div className="aspect-[4/3] overflow-hidden bg-white">
                 <img
                   src={product.image}
-                  alt={product.imageAlt}
+                  alt={product.image_alt}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -201,7 +214,7 @@ const ProductDetail = () => {
           animate="visible"
           className="mt-12 text-center"
         >
-          <Link to="/products">
+          <Link to={`/products?category=${encodeURIComponent(product.category)}`}>
             <Button
               variant="outline"
               className="border-brand-blue-dark text-brand-blue-dark hover:bg-brand-blue-dark hover:text-white transition-all duration-300"

@@ -84,7 +84,7 @@ const Contact = () => {
             <Button
               variant="hero"
               size="lg"
-              className="shadow-button w-full sm:w-auto"
+              className="w-full sm:w-auto"
               onClick={() =>
                 window.open(
                   "https://mail.google.com/mail/?view=cm&fs=1&to=kimoel_leotagle@yahoo.com&su=Inquiry%20from%20Website&body=Hello%20KIMOEL%20Trading%20and%20Construction%2C%0A%0AI%27d%20like%20to%20inquire%20about..."

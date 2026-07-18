@@ -29,12 +29,19 @@
 5. Copy the 16-character password (it will look like: `abcd efgh ijkl mnop`)
 
 ### **Step 2: Configure Environment**
-Edit `.env` file:
+Copy the example file, then fill in your real values:
+```bash
+cp .env.example .env
+```
+
 ```env
 # Replace with your actual Gmail and app password
 GMAIL_USER=your-gmail-address@gmail.com
 GMAIL_APP_PASSWORD=your-16-character-app-password
 ```
+
+> ⚠️ `.env` is gitignored and must **never** be committed — it holds live credentials.
+> Only `.env.example` (placeholders only) belongs in git.
 
 ### **Step 3: Start Both Servers**
 ```bash
@@ -115,20 +122,13 @@ npm run server
 - **Error Handling:** Try/catch with user-friendly messages
 - **Form State:** Loading, success, error states
 
-### **Dependencies Added**
-```json
-{
-  "express": "^4.18.2",
-  "nodemailer": "^6.9.7", 
-  "dotenv": "^16.3.1",
-  "cors": "^2.8.5",
-  "@types/express": "^4.17.21",
-  "@types/nodemailer": "^6.4.14",
-  "@types/cors": "^2.8.17",
-  "ts-node": "^10.9.1",
-  "tsx": "^4.6.2",
-  "concurrently": "^8.2.2"
-}
+### **Dependencies**
+All backend dependencies (`express`, `nodemailer`, `dotenv`, `cors`, and their
+`@types/*`, plus `tsx` and `concurrently`) are already declared in `package.json`.
+There is nothing to install by hand — just run:
+
+```bash
+npm install
 ```
 
 ---

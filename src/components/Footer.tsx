@@ -1,5 +1,5 @@
 import React from "react";
-import { Facebook } from "lucide-react";
+import { Facebook, MapPin, Phone, Mail } from "lucide-react";
 import logo from "@/assets/Back.png";
 
 const Footer = () => {
@@ -83,7 +83,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-start gap-2 hover:text-primary transition-colors"
                 >
-                  <span aria-hidden>📍</span>
+                  <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden />
                   <span>
                     Purok 1, Brgy. Lodlod, Lipa City, Batangas 4217 Philippines
                   </span>
@@ -94,7 +94,7 @@ const Footer = () => {
                   href="tel:+63432332566"
                   className="inline-flex items-center gap-2 hover:text-primary transition-colors"
                 >
-                  <span aria-hidden>📞</span>
+                  <Phone className="w-5 h-5 text-primary shrink-0" aria-hidden />
                   <span>+63 (043) 233 - 2566</span>
                 </a>
               </li>
@@ -103,7 +103,7 @@ const Footer = () => {
                   href="mailto:kimoel_leotagle@yahoo.com"
                   className="inline-flex items-center gap-2 hover:text-primary transition-colors"
                 >
-                  <span aria-hidden>📧</span>
+                  <Mail className="w-5 h-5 text-primary shrink-0" aria-hidden />
                   <span>kimoel_leotagle@yahoo.com</span>
                 </a>
               </li>
@@ -114,7 +114,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 hover:text-primary transition-colors"
                 >
-                  <Facebook className="w-5 h-5 text-[#1877F2]" aria-hidden />
+                  <Facebook className="w-5 h-5 text-primary shrink-0" aria-hidden />
                   <span>Kimoel Trading and Construction Incorporated</span>
                 </a>
               </li>

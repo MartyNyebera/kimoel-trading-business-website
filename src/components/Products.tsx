@@ -2,51 +2,31 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
-import { getProductsByCategory } from "@/data/products";
-
-// Category images
-import electricalImage from "@/assets/ELECTRICAL.jpg";
-import mechanicalImage from "@/assets/MECHANICAL COMPONENTS.png";
-import pneumaticsImage from "@/assets/PNEUMATICS.png";
-import toolsImage from "@/assets/TOOLS.jpeg";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useProductsByCategory } from "@/hooks/useProducts";
+import { PRODUCT_CATEGORIES, CATEGORY_META } from "@/data/products";
 
 const Products = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeTap, setActiveTap] = useState<string | null>(null); // For mobile tap highlight
   const navigate = useNavigate();
 
-  const categories = [
-    {
-      title: "Electrical",
-      description:
-        "Electrical supplies and equipment including panels, cable trays, and more.",
-      image: electricalImage,
-    },
-    {
-      title: "Mechanical Components",
-      description:
-        "Industrial-grade motors, bearings, and seals for durability and precision.",
-      image: mechanicalImage,
-    },
-    {
-      title: "Automation & Pneumatics",
-      description:
-        "Pneumatic and automation parts designed for smooth control and efficiency.",
-      image: pneumaticsImage,
-    },
-    {
-      title: "Systems & Tooling",
-      description:
-        "Custom conveyor systems, jigs, and fixtures for industrial use.",
-      image: toolsImage,
-    },
-  ];
+  // Category tiles are built from the single source of truth.
+  const categories = PRODUCT_CATEGORIES.map((title) => ({
+    title,
+    description: CATEGORY_META[title].description,
+    image: CATEGORY_META[title].image,
+  }));
 
-  // Get products for the active category from the new data structure
-  const currentProducts = activeCategory ? getProductsByCategory(activeCategory) : [];
+  // Products for the active category come from Supabase.
+  const {
+    data: currentProducts,
+    isLoading,
+    isError,
+  } = useProductsByCategory(activeCategory);
 
-  const handleProductClick = (productId: string) => {
-    navigate(`/product/${productId}`);
+  const handleProductClick = (slug: string) => {
+    navigate(`/product/${slug}`);
   };
 
   const gridVariants = {
@@ -91,17 +71,17 @@ const Products = () => {
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
                 variants={itemVariants}
-                className="group text-left bg-white rounded-2xl overflow-hidden shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:hover:shadow-xl"
+                className="group flex flex-col h-full text-left bg-white rounded-2xl overflow-hidden shadow-md transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:hover:shadow-xl"
               >
-                <div className="aspect-[16/9] overflow-hidden">
+                <div className="aspect-[16/10] w-full overflow-hidden">
                   <img
                     src={category.image}
                     alt={category.title}
-                    className="w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
+                    className="block w-full h-full object-cover transition-transform duration-300 md:group-hover:scale-105"
                     loading="lazy"
                   />
                 </div>
-                <div className="p-4 sm:p-5">
+                <div className="flex-1 p-4 sm:p-5">
                   <h3
                     className={`text-lg sm:text-xl font-semibold transition-colors duration-300 ${
                       activeTap === category.title
@@ -138,31 +118,47 @@ const Products = () => {
               </h3>
             </div>
 
-            <motion.div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={gridVariants}
-            >
-              {currentProducts.map((product, index) => (
-                <motion.div
-                  key={product.id}
-                  variants={itemVariants}
-                  whileHover={{ y: -6 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                >
-                  <ProductCard
-                    title={product.title}
-                    description={product.description}
-                    image={product.image}
-                    imageAlt={product.imageAlt}
-                    onToggle={() => handleProductClick(product.id)}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
+            {isLoading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <Skeleton key={i} className="h-72 w-full rounded-2xl" />
+                ))}
+              </div>
+            ) : isError ? (
+              <div className="text-center py-16 text-gray-500">
+                Couldn't load products right now. Please try again later.
+              </div>
+            ) : !currentProducts || currentProducts.length === 0 ? (
+              <div className="text-center py-16 text-gray-500">
+                No products in this category yet.
+              </div>
+            ) : (
+              <motion.div
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                variants={gridVariants}
+              >
+                {currentProducts.map((product) => (
+                  <motion.div
+                    key={product.id}
+                    variants={itemVariants}
+                    whileHover={{ y: -6 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  >
+                    <ProductCard
+                      title={product.title}
+                      description={product.description}
+                      image={product.image}
+                      imageAlt={product.image_alt}
+                      onToggle={() => handleProductClick(product.slug)}
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
           </div>
         )}
       </div>
